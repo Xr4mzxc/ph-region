@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PH Region Identifier</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.card {
+    background: #ffffff;
+    padding: 30px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-top: 20px;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f4f7f9;
+    font-size: 18px;
+    font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>PH Region Identifier</h2>
+    <p>Type a province to see its region</p>
+
+    <label>Province</label>
+    <input list="provinces" id="province" oninput="findRegion()" placeholder="Start typing...">
+
+    <datalist id="provinces">
+        <!-- Region I -->
+        <option value="Ilocos Norte">
+        <option value="Ilocos Sur">
+        <option value="La Union">
+        <option value="Pangasinan">
+
+        <!-- Region II -->
+        <option value="Batanes">
+        <option value="Cagayan">
+        <option value="Isabela">
+        <option value="Nueva Vizcaya">
+        <option value="Quirino">
+
+        <!-- CAR -->
+        <option value="Abra">
+        <option value="Apayao">
+        <option value="Benguet">
+        <option value="Ifugao">
+        <option value="Kalinga">
+        <option value="Mountain Province">
+
+        <!-- Region III -->
+        <option value="Aurora">
+        <option value="Bataan">
+        <option value="Bulacan">
+        <option value="Nueva Ecija">
+        <option value="Pampanga">
+        <option value="Tarlac">
+        <option value="Zambales">
+
+        <!-- Region IV-A -->
+        <option value="Cavite">
+        <option value="Laguna">
+        <option value="Batangas">
+        <option value="Rizal">
+        <option value="Quezon">
+
+        <!-- Region IV-B -->
+        <option value="Marinduque">
+        <option value="Occidental Mindoro">
+        <option value="Oriental Mindoro">
+        <option value="Palawan">
+        <option value="Romblon">
+
+        <!-- Region V -->
+        <option value="Albay">
+        <option value="Camarines Norte">
+        <option value="Camarines Sur">
+        <option value="Catanduanes">
+        <option value="Masbate">
+        <option value="Sorsogon">
+
+        <!-- Region VI -->
+        <option value="Aklan">
+        <option value="Antique">
+        <option value="Capiz">
+        <option value="Guimaras">
+        <option value="Iloilo">
+        <option value="Negros Occidental">
+
+        <!-- Region VII -->
+        <option value="Bohol">
+        <option value="Cebu">
+        <option value="Negros Oriental">
+        <option value="Siquijor">
+
+        <!-- Region VIII -->
+        <option value="Biliran">
+        <option value="Eastern Samar">
+        <option value="Leyte">
+        <option value="Northern Samar">
+        <option value="Samar">
+        <option value="Southern Leyte">
+
+        <!-- Region IX -->
+        <option value="Zamboanga del Norte">
+        <option value="Zamboanga del Sur">
+        <option value="Zamboanga Sibugay">
+
+        <!-- Region X -->
+        <option value="Bukidnon">
+        <option value="Camiguin">
+        <option value="Lanao del Norte">
+        <option value="Misamis Occidental">
+        <option value="Misamis Oriental">
+
+        <!-- Region XI -->
+        <option value="Davao de Oro">
+        <option value="Davao del Norte">
+        <option value="Davao del Sur">
+        <option value="Davao Occidental">
+        <option value="Davao Oriental">
+
+        <!-- Region XII -->
+        <option value="Cotabato">
+        <option value="Sarangani">
+        <option value="South Cotabato">
+        <option value="Sultan Kudarat">
+
+        <!-- Region XIII -->
+        <option value="Agusan del Norte">
+        <option value="Agusan del Sur">
+        <option value="Dinagat Islands">
+        <option value="Surigao del Norte">
+        <option value="Surigao del Sur">
+
+        <!-- BARMM -->
+        <option value="Basilan">
+        <option value="Lanao del Sur">
+        <option value="Maguindanao del Norte">
+        <option value="Maguindanao del Sur">
+        <option value="Sulu">
+        <option value="Tawi-Tawi">
+    </datalist>
+
+    <div class="result">
+        Region: <span id="result">—</span>
+    </div>
+</div>
+
+<script>
+const provinceToRegion = {
+    // Region I
+    "ilocos norte":"Region I",
+    "ilocos sur":"Region I",
+    "la union":"Region I",
+    "pangasinan":"Region I",
+
+    // Region II
+    "batanes":"Region II",
+    "cagayan":"Region II",
+    "isabela":"Region II",
+    "nueva vizcaya":"Region II",
+    "quirino":"Region II",
+
+    // CAR
+    "abra":"CAR",
+    "apayao":"CAR",
+    "benguet":"CAR",
+    "ifugao":"CAR",
+    "kalinga":"CAR",
+    "mountain province":"CAR",
+
+    // Region III
+    "aurora":"Region III",
+    "bataan":"Region III",
+    "bulacan":"Region III",
+    "nueva ecija":"Region III",
+    "pampanga":"Region III",
+    "tarlac":"Region III",
+    "zambales":"Region III",
+
+    // Region IV-A
+    "cavite":"Region IV-A",
+    "laguna":"Region IV-A",
+    "batangas":"Region IV-A",
+    "rizal":"Region IV-A",
+    "quezon":"Region IV-A",
+
+    // Region IV-B
+    "marinduque":"Region IV-B",
+    "occidental mindoro":"Region IV-B",
+    "oriental mindoro":"Region IV-B",
+    "palawan":"Region IV-B",
+    "romblon":"Region IV-B",
+
+    // Region V
+    "albay":"Region V",
+    "camarines norte":"Region V",
+    "camarines sur":"Region V",
+    "catanduanes":"Region V",
+    "masbate":"Region V",
+    "sorsogon":"Region V",
+
+    // Region VI
+    "aklan":"Region VI",
+    "antique":"Region VI",
+    "capiz":"Region VI",
+    "guimaras":"Region VI",
+    "iloilo":"Region VI",
+    "negros occidental":"Region VI",
+
+    // Region VII
+    "bohol":"Region VII",
+    "cebu":"Region VII",
+    "negros oriental":"Region VII",
+    "siquijor":"Region VII",
+
+    // Region VIII
+    "biliran":"Region VIII",
+    "eastern samar":"Region VIII",
+    "leyte":"Region VIII",
+    "northern samar":"Region VIII",
+    "samar":"Region VIII",
+    "southern leyte":"Region VIII",
+
+    // Region IX
+    "zamboanga del norte":"Region IX",
+    "zamboanga del sur":"Region IX",
+    "zamboanga sibugay":"Region IX",
+
+    // Region X
+    "bukidnon":"Region X",
+    "camiguin":"Region X",
+    "lanao del norte":"Region X",
+    "misamis occidental":"Region X",
+    "misamis oriental":"Region X",
+
+    // Region XI
+    "davao de oro":"Region XI",
+    "davao del norte":"Region XI",
+    "davao del sur":"Region XI",
+    "davao occidental":"Region XI",
+    "davao oriental":"Region XI",
+
+    // Region XII
+    "cotabato":"Region XII",
+    "sarangani":"Region XII",
+    "south cotabato":"Region XII",
+    "sultan kudarat":"Region XII",
+
+    // Region XIII
+    "agusan del norte":"Region XIII",
+    "agusan del sur":"Region XIII",
+    "dinagat islands":"Region XIII",
+    "surigao del norte":"Region XIII",
+    "surigao del sur":"Region XIII",
+
+    // BARMM
+    "basilan":"BARMM",
+    "lanao del sur":"BARMM",
+    "maguindanao del norte":"BARMM",
+    "maguindanao del sur":"BARMM",
+    "sulu":"BARMM",
+    "tawi-tawi":"BARMM"
+};
+
+function findRegion() {
+    const value = document.getElementById("province").value.toLowerCase().trim();
+    document.getElementById("result").textContent = provinceToRegion[value] || "Not found";
+}
+</script>
+
+</body>
+</html>
